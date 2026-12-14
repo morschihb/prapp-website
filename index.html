@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrApp – Notfallvorsorge für deinen Haushalt</title>
+<meta name="description" content="PrApp rechnet aus, wie lange dein Vorrat reicht, und zeigt, was bei einem Stromausfall noch geht. Ohne Konto, ohne Werbung, auch ohne Internet.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2F5D50" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#134539" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+
+<header class="kopf">
+  <div class="kopf-innen">
+    <a class="marke" href="./" aria-label="PrApp, Startseite">
+      <img src="icon.svg" alt="" width="36" height="36">
+      <span>PrApp</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="#funktionen">Funktionen</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+  <section class="auftakt" aria-labelledby="titel">
+    <div class="auftakt-text">
+      <h1 id="titel">Wie lange reicht dein Vorrat?</h1>
+      <p class="einleitung">PrApp rechnet es aus, nach den Empfehlungen von BBK und BLE und passend zu deinem Haushalt. Und die App zeigt, was bei einem Stromausfall noch geht: was zuerst gegessen werden sollte, was verdirbt und wann etwas fehlt.</p>
+      <p class="aktionen">
+        <a class="verweis" href="#funktionen">Was PrApp kann</a>
+      </p>
+      <p class="kleingedruckt">Bald kostenlos bei Google Play, für Android ab Version 11. Ohne Konto und ohne Werbung.</p>
+    </div>
+
+    <figure class="zeitleiste" aria-labelledby="zeitleiste-titel">
+      <figcaption id="zeitleiste-titel">
+        <strong>Beispiel: Stromausfall in einem Haushalt mit zwei Erwachsenen</strong>
+        Mit Kühlschrank, Gefriergerät und Elektroherd, ohne Campingkocher. So rechnet die App.
+      </figcaption>
+      <ol class="ereignisse">
+        <li class="reihe-1" style="--bei: 0%; --platz: 44%"><span class="zeit">0 Std.</span> <span class="was">Der Strom fällt aus.</span></li>
+        <li class="reihe-2 achtung" style="--bei: 12.9%; --platz: 31%"><span class="zeit">4 Std.</span> <span class="was">Was im Kühlschrank ist, zuerst essen.</span></li>
+        <li class="reihe-1 achtung" style="--bei: 44.7%; --platz: 26%"><span class="zeit">2 Tage</span> <span class="was">Das volle Gefriergerät taut auf.</span></li>
+        <li class="reihe-2 gut" style="--bei: 54.8%; --platz: 15.5%"><span class="zeit">3 Tage</span> <span class="was">Mindestvorrat nach BBK erreicht.</span></li>
+        <li class="reihe-1 engpass" style="--bei: 70.7%; --platz: 29%"><span class="zeit">5 Tage</span> <span class="was"><strong>Engpass:</strong> Ohne Kochmöglichkeit gehen die Kalorien aus.</span></li>
+        <li class="reihe-2 ziel" style="--bei: 100%; --platz: 28%"><span class="zeit">10 Tage</span> <span class="was">Ziel des Haushalts.</span></li>
+      </ol>
+      <div class="skala" aria-hidden="true">
+        <span class="strecke"></span>
+        <span class="marke-skala" style="--bei: 0%">0</span>
+        <span class="marke-skala" style="--bei: 22.4%">12 Std.</span>
+        <span class="marke-skala" style="--bei: 31.6%">1 Tag</span>
+        <span class="marke-skala" style="--bei: 44.7%">2</span>
+        <span class="marke-skala" style="--bei: 54.8%">3</span>
+        <span class="marke-skala" style="--bei: 63.2%">4</span>
+        <span class="marke-skala" style="--bei: 70.7%">5</span>
+        <span class="marke-skala" style="--bei: 77.5%">6</span>
+        <span class="marke-skala" style="--bei: 83.7%">7</span>
+        <span class="marke-skala" style="--bei: 89.4%">8</span>
+        <span class="marke-skala" style="--bei: 94.9%">9</span>
+        <span class="marke-skala" style="--bei: 100%">10 Tage</span>
+      </div>
+      <p class="skala-hinweis">Die ersten Stunden sind gedehnt dargestellt.</p>
+    </figure>
+  </section>
+
+  <section class="ansichten" aria-labelledby="ansichten-titel">
+    <div class="spalte">
+      <h2 id="ansichten-titel">So sieht PrApp aus</h2>
+      <p>Bildschirmfotos aus der App, mit Beispieldaten.</p>
+    </div>
+    <ul class="galerie" tabindex="0" aria-label="Bildschirmfotos, waagerecht blätterbar">
+      <li><figure><img src="bilder/01-uebersicht.png" width="540" height="960" alt="Übersicht: Der Vorrat reicht etwa 6 Tage, Ziel 10 Tage, begrenzt durch Kalorien; im Stromausfall etwa 5 Tage."><figcaption>Reichweite mit Ampel und Engpass</figcaption></figure></li>
+      <li><figure><img src="bilder/02-stromausfall.png" width="540" height="960" alt="Szenario Stromausfall: Reichweite etwa 5 Tage, begrenzt durch fehlende Kochmöglichkeit; Trinkwasser 15 Tage; Beginn der Zeitleiste." loading="lazy"><figcaption>Szenario Stromausfall mit Zeitleiste</figcaption></figure></li>
+      <li><figure><img src="bilder/03-vorrat.png" width="540" height="960" alt="Vorratsliste mit Artikeln, Mengen und Haltbarkeit." loading="lazy"><figcaption>Vorrat mit Haltbarkeit</figcaption></figure></li>
+      <li><figure><img src="bilder/04-einkauf.png" width="540" height="960" alt="Einkaufsliste mit eigenen Einträgen und Vorschlägen aus den Lücken im Vorrat." loading="lazy"><figcaption>Einkaufsliste aus den Lücken</figcaption></figure></li>
+      <li><figure><img src="bilder/05-wissen.png" width="540" height="960" alt="Wissen: Themen zur Vorsorge und Checklisten." loading="lazy"><figcaption>Wissen und Checklisten, auch offline</figcaption></figure></li>
+      <li><figure><img src="bilder/06-notfallplan.png" width="540" height="960" alt="Notfallplan mit Kontakten, Treffpunkten und Absprachen." loading="lazy"><figcaption>Notfallplan für den Haushalt</figcaption></figure></li>
+      <li><figure><img src="bilder/07-stapelmodus.png" width="540" height="960" alt="Scanner im Stapelmodus mit drei erfassten Artikeln und der Zahl der Packungen." loading="lazy"><figcaption>Mehrere Packungen nacheinander scannen</figcaption></figure></li>
+      <li><figure><img src="bilder/08-abgleich.png" width="540" height="960" alt="Haushalt abgleichen: Paket senden oder öffnen, ohne Konto und ohne Server." loading="lazy"><figcaption>Haushalt abgleichen, ohne Server</figcaption></figure></li>
+    </ul>
+  </section>
+
+  <section class="funktionen" id="funktionen" aria-labelledby="funktionen-titel">
+    <div class="spalte">
+      <h2 id="funktionen-titel">Was PrApp kann</h2>
+      <p>Sachlich und Schritt für Schritt, ohne Panik. Die App funktioniert auch ohne Internet; nur Warnungen, Meldungen und die Produktsuche brauchen eine Verbindung.</p>
+    </div>
+    <div class="gruppen">
+      <div class="gruppe">
+        <h3>Vorrat und Reichweite</h3>
+        <ul class="liste">
+          <li>Lebensmittel und Getränke per Barcode, von Hand oder in einer Minute grob geschätzt erfassen</li>
+          <li>Reichweite in Tagen nach den Empfehlungen von BBK und BLE, passend zu Kindern und Haustieren</li>
+          <li>Ampel und benannter Engpass: Was fehlt zuerst, Kalorien oder Wasser?</li>
+          <li>Erinnerung, bevor etwas abläuft</li>
+          <li>Vorratsliste drucken oder als PDF sichern</li>
+          <li>Widget mit der Reichweite auf dem Startbildschirm</li>
+        </ul>
+      </div>
+      <div class="gruppe">
+        <h3>Stromausfall</h3>
+        <ul class="liste">
+          <li>Was ist ohne Strom essbar und zubereitbar, und was verdirbt wann?</li>
+          <li>Wie lange reichen Brennstoff, Kochwasser und der Strom aus Powerbank oder Powerstation, auch mit Solarmodul?</li>
+          <li>Stromausfall-Modus mit Uhr, Restzeiten und Notruf 112</li>
+          <li>Wo Haupthahn, Gasabsperrung und Sicherungskasten sind, auf Wunsch mit Foto</li>
+          <li>Wartungserinnerungen, etwa zum Nachladen der Powerstation</li>
+        </ul>
+      </div>
+      <div class="gruppe">
+        <h3>Notfallplan und Notfallkarte</h3>
+        <ul class="liste">
+          <li>Kontakte, Treffpunkte und Absprachen für deinen Haushalt</li>
+          <li>Per SMS oder Messenger teilen, drucken oder als PDF sichern</li>
+          <li>Notfallkarte für jede Person: Medikamente, Allergien, Vorerkrankungen und Blutgruppe, im Scheckkartenformat für die Brieftasche</li>
+        </ul>
+      </div>
+      <div class="gruppe">
+        <h3>Haushalt abgleichen</h3>
+        <ul class="liste">
+          <li>Vorrat, Einkaufsliste, Checklisten und Notfallplan auf allen Handys im Haushalt aktuell halten</li>
+          <li>Als Datei über Quick Share, einen Messenger oder E-Mail, ohne Konto und ohne Server</li>
+          <li>Vor dem Zusammenführen siehst du, was sich ändert</li>
+        </ul>
+      </div>
+      <div class="gruppe">
+        <h3>Einkauf</h3>
+        <ul class="liste">
+          <li>Einkaufsliste aus den Lücken im Vorrat, mit Vorlage für den Grundvorrat</li>
+          <li>Suche bei Online-Händlern und Geschäfte in der Nähe über deine Karten-App</li>
+        </ul>
+      </div>
+      <div class="gruppe">
+        <h3>Wissen</h3>
+        <ul class="liste">
+          <li>Kurzes Wissen zur Vorsorge mit Quelle, vom Vorrat über Kochen ohne Strom bis zu Kindern und Pflegebedarf</li>
+          <li>Checklisten für Notgepäck, Dokumentenmappe und Hausapotheke</li>
+          <li>Meldungen von BBK und Feuerwehrverband, Wetterwarnungen des DWD für deinen Landkreis</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sparsam" aria-labelledby="sparsam-titel">
+    <div class="spalte">
+      <h2 id="sparsam-titel" class="aussage">Kein Konto. Keine Werbung. Keine Analyse deiner Nutzung.</h2>
+      <p>Was du einträgst, speichert die App auf deinem Gerät. Beim Handywechsel helfen die verschlüsselte Android-Sicherung und der Export als Datei. Auf Wunsch sperrst du die App mit Fingerabdruck oder der PIN deines Handys.</p>
+      <p>Auch diese Website setzt keine Cookies, lädt nichts von anderen Servern und enthält keine Skripte. Wann die App Daten überträgt, steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+    </div>
+  </section>
+
+  <section class="hinweis" aria-labelledby="hinweis-titel">
+    <div class="spalte">
+      <h2 id="hinweis-titel">Keine Warn-App</h2>
+      <p>PrApp ist ein privates Angebot und keine App einer Behörde. Amtliche Warnungen erhältst du über die Warn-App NINA, über <a href="https://warnung.bund.de">warnung.bund.de</a> und per Cell Broadcast auf deinem Handy. Lass Cell Broadcast eingeschaltet.</p>
+      <p>Die Richtwerte stammen aus den Empfehlungen des Bundesamts für Bevölkerungsschutz und Katastrophenhilfe (BBK), der Bundesanstalt für Landwirtschaft und Ernährung (BLE) und der Deutschen Gesellschaft für Ernährung (DGE). Die Inhalte ersetzen keine fachliche oder medizinische Beratung.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="fuss-innen">
+    <p><a class="marke" href="./"><img src="icon.svg" alt="" width="28" height="28"><span>PrApp</span></a></p>
+    <ul>
+      <li><a href="datenschutz.html">Datenschutzerklärung</a></li>
+      <li><a href="impressum.html">Impressum</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

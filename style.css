@@ -1,0 +1,795 @@
+/* PrApp – Website. Farben aus dem Farbschema der App (core/design/ColorSchemes.kt). */
+
+:root {
+  color-scheme: light dark;
+
+  --grund: #F5FBF7;
+  --text: #171D1B;
+  --text-leise: #3F4945;
+  --flaeche: #E9EFEB;
+  --linie: #BFC9C4;
+  --verweis: #2F5D50;
+
+  --rahmen: #2F5D50;
+  --auf-rahmen: #FFFFFF;
+  --auf-rahmen-leise: #BCEEDC;
+  --rahmen-linie: rgb(255 255 255 / 0.38);
+
+  --sand: #F4E4BA;
+  --auf-sand: #231B04;
+  --sand-linie: #D6C59F;
+  --haken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%232F5D50' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --kasten: #6B5E3F;
+
+  --knopf: #F4E4BA;
+  --auf-knopf: #231B04;
+  --knopf-aktiv: #E6D19C;
+
+  /* Ampel auf dem grünen Rahmen: hell genug für 3:1 */
+  --gut: #8CD28E;
+  --achtung: #FFCA28;
+  --engpass: #FFACA6;
+
+  --auswahl: #BCEEDC;
+  --auf-auswahl: #002019;
+  --fokus: #2F5D50;
+  --fokus-rahmen: #F4E4BA;
+
+  --schatten: 0 10px 24px -10px rgb(23 29 27 / 0.35);
+
+  --schrift: Roboto, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --breite: 72rem;
+  --rand: clamp(1rem, 4vw, 3rem);
+  --ausklang: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --grund: #0F1512;
+    --text: #DEE4E0;
+    --text-leise: #BFC9C4;
+    --flaeche: #1B211F;
+    --linie: #3F4945;
+    --verweis: #9FD2C0;
+
+    --rahmen: #134539;
+    --auf-rahmen: #E8F5EF;
+    --auf-rahmen-leise: #A0D1C0;
+    --rahmen-linie: rgb(232 245 239 / 0.3);
+
+    --sand: #2C2613;
+    --auf-sand: #F4E4BA;
+    --sand-linie: #52462A;
+    --haken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%239FD2C0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --kasten: #D8C8A0;
+
+    --knopf-aktiv: #FFF1CC;
+
+    --gut: #81C784;
+    --engpass: #FFACA6;
+
+    --auswahl: #134539;
+    --auf-auswahl: #BCEEDC;
+    --fokus: #9FD2C0;
+
+    --schatten: 0 10px 24px -10px rgb(0 0 0 / 0.6);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--text);
+  font-family: var(--schrift);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background: var(--auswahl);
+  color: var(--auf-auswahl);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  text-wrap: balance;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  margin: 0 0 0.75rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--verweis);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.sprung {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 2;
+  padding: 0.75rem 1rem;
+  background: var(--knopf);
+  color: var(--auf-knopf);
+  font-weight: 600;
+  border-radius: 0.5rem;
+}
+
+.sprung:focus {
+  top: 1rem;
+}
+
+.spalte > p {
+  max-width: 68ch;
+}
+
+/* Rahmen: Kopf, Auftakt und Fuß im Grün der App */
+
+.kopf,
+.auftakt,
+.seitenkopf,
+.fuss {
+  background: var(--rahmen);
+  color: var(--auf-rahmen);
+}
+
+.kopf a,
+.auftakt a,
+.seitenkopf a,
+.fuss a {
+  color: var(--auf-rahmen);
+}
+
+.kopf :focus-visible,
+.auftakt :focus-visible,
+.seitenkopf :focus-visible,
+.fuss :focus-visible {
+  outline-color: var(--fokus-rahmen);
+}
+
+.kopf-innen,
+.fuss-innen {
+  max-width: calc(var(--breite) + 2 * var(--rand));
+  margin: 0 auto;
+  padding: 0.75rem var(--rand);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+
+.marke {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.marke img {
+  border-radius: 22%;
+  box-shadow: 0 0 0 1px var(--rahmen-linie);
+}
+
+.kopf nav ul,
+.fuss ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.25rem;
+}
+
+.kopf nav a,
+.fuss ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.625rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.kopf nav a:hover,
+.fuss ul a:hover,
+.kopf nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* Auftakt mit Zeitleiste */
+
+.auftakt {
+  padding: clamp(2rem, 5vw, 4rem) var(--rand) clamp(2.5rem, 5vw, 4rem);
+}
+
+/* Breit: Frage links, Antwort und Handlung rechts, damit die Zeitleiste im ersten Blick liegt */
+@media (min-width: 64rem) {
+  .auftakt-text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .auftakt h1 {
+    grid-row: 1 / 4;
+    align-self: end;
+    margin: 0;
+  }
+
+  .einleitung,
+  .aktionen,
+  .kleingedruckt {
+    grid-column: 2;
+  }
+
+  .aktionen {
+    margin-top: 1.25rem;
+  }
+}
+
+.auftakt-text,
+.zeitleiste {
+  max-width: var(--breite);
+  margin: 0 auto;
+}
+
+.auftakt h1 {
+  font-size: clamp(2.5rem, 1.4rem + 5vw, 5rem);
+  font-weight: 750;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 14ch;
+  margin: 0 0 1.5rem;
+}
+
+.einleitung {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  line-height: 1.55;
+  max-width: 58ch;
+  color: var(--auf-rahmen);
+}
+
+.aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin: 2rem 0 1rem;
+}
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: var(--knopf);
+  color: var(--auf-knopf) !important;
+  font-weight: 650;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.5);
+  transition: background-color 160ms var(--ausklang), transform 160ms var(--ausklang);
+}
+
+.knopf:hover {
+  background: var(--knopf-aktiv);
+}
+
+.knopf:active {
+  transform: translateY(1px);
+}
+
+.verweis {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+.kleingedruckt {
+  font-size: 0.9375rem;
+  color: var(--auf-rahmen-leise);
+  margin: 0;
+}
+
+.zeitleiste {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  margin-bottom: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.zeitleiste figcaption {
+  font-size: 0.9375rem;
+  color: var(--auf-rahmen-leise);
+  max-width: 62ch;
+  margin-bottom: 1.5rem;
+}
+
+.zeitleiste figcaption strong {
+  display: block;
+  color: var(--auf-rahmen);
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+.ereignisse {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ereignisse li {
+  position: relative;
+  line-height: 1.4;
+}
+
+.ereignisse li::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--auf-rahmen);
+  box-shadow: 0 0 0 3px var(--rahmen);
+}
+
+.ereignisse .gut::after {
+  background: var(--gut);
+}
+
+.ereignisse .achtung::after {
+  background: var(--achtung);
+}
+
+.ereignisse .engpass::after {
+  background: var(--engpass);
+}
+
+.ereignisse .ziel::after {
+  background: var(--rahmen);
+  border: 2px solid var(--auf-rahmen);
+}
+
+.ereignisse .zeit {
+  font-weight: 700;
+}
+
+.ereignisse strong {
+  font-weight: 650;
+}
+
+.skala,
+.skala-hinweis {
+  display: none;
+}
+
+/* Schmal: Zeitleiste senkrecht */
+@media (max-width: 55.99rem) {
+  .ereignisse li {
+    display: grid;
+    grid-template-columns: 4.75rem 1fr;
+    gap: 0.75rem;
+    padding: 0.625rem 0 0.625rem 1.5rem;
+    border-left: 3px solid var(--auf-rahmen-leise);
+  }
+
+  .ereignisse .ziel {
+    border-left-style: dashed;
+  }
+
+  .ereignisse li::after {
+    left: -8.5px;
+    top: 0.95rem;
+  }
+}
+
+/* Breit: Zeitleiste waagerecht, Wurzelskala über zehn Tage */
+@media (min-width: 56rem) {
+  .ereignisse {
+    position: relative;
+    height: 10rem;
+  }
+
+  .ereignisse li {
+    position: absolute;
+    left: var(--bei);
+    bottom: 0;
+    width: calc(var(--platz) - 1.25rem);
+    max-width: 17rem;
+    padding: 0 0 1.25rem 0.75rem;
+    border-left: 2px solid var(--rahmen-linie);
+  }
+
+  .ereignisse .reihe-1 {
+    top: 0;
+  }
+
+  .ereignisse .reihe-2 {
+    top: 4.75rem;
+  }
+
+  .ereignisse .ziel {
+    transform: translateX(-100%);
+    border-left: 0;
+    border-right: 2px solid var(--rahmen-linie);
+    padding: 0 0.75rem 1.25rem 0;
+    text-align: right;
+  }
+
+  .ereignisse .zeit {
+    display: block;
+    font-size: 1.125rem;
+  }
+
+  .ereignisse li::after {
+    left: -8px;
+    bottom: -10px;
+  }
+
+  .ereignisse .ziel::after {
+    left: auto;
+    right: -8px;
+  }
+
+  .skala {
+    display: block;
+    position: relative;
+    height: 2.75rem;
+    font-size: 0.8125rem;
+    color: var(--auf-rahmen-leise);
+  }
+
+  .strecke {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 6px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(90deg, var(--rahmen-linie) 0 8px, transparent 8px 14px);
+  }
+
+  .strecke::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 70.7%;
+    border-radius: 3px;
+    background: var(--auf-rahmen-leise);
+    transform-origin: left center;
+  }
+
+  .marke-skala {
+    position: absolute;
+    top: 14px;
+    left: var(--bei);
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .marke-skala::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -8px;
+    width: 1px;
+    height: 5px;
+    background: var(--auf-rahmen-leise);
+  }
+
+  .marke-skala:first-of-type {
+    transform: none;
+  }
+
+  .marke-skala:first-of-type::before {
+    left: 0;
+  }
+
+  .marke-skala:last-of-type {
+    transform: translateX(-100%);
+  }
+
+  .marke-skala:last-of-type::before {
+    left: auto;
+    right: 0;
+  }
+
+  .skala-hinweis {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--auf-rahmen-leise);
+    margin: 0;
+  }
+}
+
+@media (min-width: 56rem) and (prefers-reduced-motion: no-preference) {
+  .strecke::before {
+    animation: fuellen 1.6s var(--ausklang) 0.25s backwards;
+  }
+}
+
+@keyframes fuellen {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Abschnitte */
+
+.ansichten,
+.funktionen,
+.sparsam,
+.hinweis {
+  padding: clamp(3rem, 7vw, 5.5rem) var(--rand);
+}
+
+.ansichten > .spalte,
+.funktionen > .spalte,
+.funktionen > .gruppen,
+.sparsam > .spalte,
+.hinweis > .spalte {
+  max-width: var(--breite);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ansichten > .spalte p,
+.funktionen > .spalte p {
+  color: var(--text-leise);
+  max-width: 62ch;
+}
+
+.funktionen .spalte p {
+  color: inherit;
+}
+
+.galerie {
+  list-style: none;
+  margin: 2rem calc(-1 * var(--rand)) 0;
+  padding: 0.5rem max(var(--rand), (100% - var(--breite)) / 2 + var(--rand)) 1.5rem;
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(var(--rand), (100% - var(--breite)) / 2 + var(--rand));
+  scrollbar-color: var(--linie) transparent;
+}
+
+.galerie:focus-visible {
+  outline-offset: -3px;
+}
+
+.galerie li {
+  flex: 0 0 clamp(13.5rem, 60vw, 16rem);
+  scroll-snap-align: start;
+}
+
+.galerie figure {
+  margin: 0;
+}
+
+.galerie img {
+  display: block;
+  width: 100%;
+  border-radius: 1.25rem;
+  border: 1px solid var(--linie);
+  box-shadow: var(--schatten);
+  background: var(--flaeche);
+}
+
+.galerie figcaption {
+  margin-top: 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--text-leise);
+}
+
+.funktionen {
+  background: var(--sand);
+  color: var(--auf-sand);
+}
+
+.funktionen a {
+  color: inherit;
+}
+
+.gruppen {
+  margin-top: 2.5rem;
+  columns: 3 18rem;
+  column-gap: 3.5rem;
+}
+
+.gruppe {
+  break-inside: avoid;
+  padding-top: 1rem;
+  margin-bottom: 2.5rem;
+  border-top: 2px solid var(--sand-linie);
+}
+
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.liste li {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 0.625rem;
+  line-height: 1.5;
+}
+
+.liste li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--kasten);
+  border-radius: 0.25rem;
+  background: var(--haken) center / 115% no-repeat;
+}
+
+.aussage {
+  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--verweis);
+  max-width: 22ch;
+  margin-bottom: 1.5rem;
+}
+
+.hinweis {
+  background: var(--flaeche);
+}
+
+.hinweis p {
+  color: var(--text-leise);
+}
+
+.fuss-innen {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.fuss p {
+  margin: 0;
+}
+
+/* Rechtstexte */
+
+.seitenkopf {
+  padding: clamp(2rem, 5vw, 3.5rem) var(--rand) clamp(2rem, 4vw, 3rem);
+}
+
+.seitenkopf h1 {
+  max-width: var(--breite);
+  margin: 0 auto;
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.rechtstext {
+  max-width: calc(var(--breite) + 2 * var(--rand));
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) var(--rand) clamp(3rem, 7vw, 5rem);
+}
+
+.rechtstext > * {
+  max-width: 68ch;
+}
+
+.rechtstext h2 {
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);
+  margin: 2.75rem 0 0.75rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.rechtstext section:first-of-type h2 {
+  margin-top: 0;
+}
+
+.inhalt {
+  background: var(--flaeche);
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem 1rem;
+  margin-bottom: 3rem;
+}
+
+.inhalt h2 {
+  font-size: 1.0625rem;
+  margin: 0 0 0.5rem;
+}
+
+.inhalt ol {
+  margin: 0;
+  padding-left: 1.5rem;
+  columns: 2 15rem;
+  column-gap: 2rem;
+}
+
+.inhalt li {
+  break-inside: avoid;
+  padding: 0.125rem 0;
+}
+
+.inhalt a {
+  display: block;
+  padding: 0.25rem 0;
+}
+
+mark.platzhalter {
+  background: var(--sand);
+  color: var(--auf-sand);
+  border: 1px dashed var(--kasten);
+  border-radius: 0.25rem;
+  padding: 0 0.25em;
+}
+
+.zurueck {
+  margin-top: 3rem;
+}
